@@ -63,9 +63,17 @@ $errors = $errors ?? [];
                 </div>
             </div>
 
-            <label for="rating">Оценка от 1 до 5</label>
-            <input type="text" id="rating" name="rating" inputmode="numeric" pattern="[1-5]"
-                   placeholder="Например, 5" required value="<?= escape($values['rating']) ?>">
+            <fieldset class="rating">
+                <legend>Оценка от 1 до 5</legend>
+                <div class="stars">
+                    <?php for ($star = 1; $star <= 5; $star++): ?>
+                        <input type="radio" name="rating" id="rating-<?= $star ?>" value="<?= $star ?>"
+                               aria-label="<?= $star ?> из 5" required
+                               <?= $values['rating'] === (string) $star ? 'checked' : '' ?>>
+                        <label for="rating-<?= $star ?>"><span aria-hidden="true">★</span></label>
+                    <?php endfor; ?>
+                </div>
+            </fieldset>
 
             <label for="text">Текст отзыва или жалобы</label>
             <textarea id="text" name="text" rows="5" maxlength="2000" required><?= escape($values['text']) ?></textarea>

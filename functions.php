@@ -59,3 +59,18 @@ function saveReview(array $review): void
         fclose($lock);
     }
 }
+
+function averageRating(array $reviews): ?float
+{
+    if ($reviews === []) {
+        return null;
+    }
+
+    return array_sum(array_column($reviews, 'rating')) / count($reviews);
+}
+
+function formatAverage(array $reviews): string
+{
+    $average = averageRating($reviews);
+    return $average === null ? 'Нет оценок' : number_format($average, 2, ',', ' ') . ' из 5';
+}
